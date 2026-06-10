@@ -1,0 +1,34 @@
+name: SOC Log Analyser — Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt pytest
+
+    - name: Run unit tests
+      run: python -m pytest tests/test_detectors.py -v
+
+    - name: Run sample analysis (Windows)
+      run: python analyser.py --type windows --file logs/samples/windows-events.json --report reports/test-output.json
+
+    - name: Run sample analysis (Linux)
+      run: python analyser.py --type linux --file logs/samples/auth.log

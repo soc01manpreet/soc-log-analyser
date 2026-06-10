@@ -1,0 +1,42 @@
+# ============================================================
+# SOC Log Analyser — Configuration
+# Edit this file to configure thresholds and alerting
+# ============================================================
+
+# Detection thresholds
+thresholds:
+  brute_force_window_minutes: 5
+  brute_force_count: 10          # Failed logins to trigger HIGH
+  brute_force_critical: 50       # Failed logins to trigger CRITICAL
+  password_spray_users: 5        # Unique users from one IP = spray
+  kerberoast_requests: 3         # RC4 TGS requests = Kerberoasting
+  port_scan_vertical: 20         # Unique ports on one host
+  port_scan_horizontal: 10       # Unique hosts from one IP
+  rdp_lateral_hosts: 3           # RDP to this many hosts = lateral move
+  pth_hosts: 3                   # NTLM logons to this many hosts = PTH
+
+# Alerting configuration
+alerting:
+  slack:
+    enabled: false
+    webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+    min_severity: "high"         # Minimum severity to alert: low/medium/high/critical
+
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "soc-alerts@yourdomain.com"
+    password: "YOUR_APP_PASSWORD"   # Use App Password for Gmail
+    recipients:
+      - "analyst@yourdomain.com"
+    min_severity: "critical"
+
+# Whitelisted IPs (never alert on these)
+whitelist:
+  ips:
+    - "127.0.0.1"
+    - "::1"
+  users:
+    - "SYSTEM"
+    - "NT AUTHORITY"

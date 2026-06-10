@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "analysed_at": "2026-05-20T17:01:18.707034",
+    "file": "logs/samples/windows-events.json",
+    "log_type": "windows",
+    "total_events": 23,
+    "total_findings": 9
+  },
+  "findings": [
+    {
+      "type": "Brute Force Login Attempt",
+      "severity": "high",
+      "technique": "T1110.001",
+      "tactic": "Credential Access",
+      "user": "administrator",
+      "source_ip": "192.168.1.200",
+      "detail": "11 failed login attempts detected",
+      "count": 11,
+      "timestamp": "2024-06-01T10:00:41",
+      "remediation": "Block source IP, enforce account lockout policy, enable MFA"
+    },
+    {
+      "type": "Successful Login After Brute Force",
+      "severity": "critical",
+      "technique": "T1110.001",
+      "tactic": "Credential Access",
+      "user": "administrator",
+      "source_ip": "N/A",
+      "detail": "Account 'administrator' had 11 failures then succeeded \u2014 possible compromise",
+      "count": 11,
+      "timestamp": "2026-05-20T17:01:18.706942",
+      "remediation": "Immediately reset password, review account activity, check for persistence"
+    },
+    {
+      "type": "LSASS Memory Access (Credential Dump)",
+      "severity": "critical",
+      "technique": "T1003.001",
+      "tactic": "Credential Access",
+      "host": "WORKSTATION02",
+      "user": "",
+      "source_ip": "",
+      "detail": "Process 'c:\\users\\attacker\\mimikatz.exe' accessed lsass.exe with access='0x1010'",
+      "process": "c:\\users\\attacker\\mimikatz.exe",
+      "timestamp": "2024-06-01T15:00:00",
+      "remediation": "Isolate host, run full AV scan, check for credential reuse across environment"
+    },
+    {
+      "type": "New Local User Account Created",
+      "severity": "critical",
+      "technique": "T1136.001",
+      "tactic": "Persistence",
+      "host": "SERVER01",
+      "user": "jdoe",
+      "source_ip": "",
+      "detail": "Account 'backdoor_admin' created by 'jdoe'",
+      "timestamp": "2024-06-01T14:30:00",
+      "remediation": "Verify if account creation was authorised, disable if unknown"
+    },
+    {
+      "type": "Kerberoasting Detected",
+      "severity": "critical",
+      "technique": "T1558.003",
+      "tactic": "Credential Access",
+      "source_ip": "192.168.1.100",
+      "user": "jdoe@CORP.LOCAL",
+      "detail": "3 RC4 TGS requests: MSSQLSvc/sqlserver01, HTTP/webserver01, CIFS/fileserver01...",
+      "count": 3,
+      "timestamp": "2024-06-01T09:15:10",
+      "remediation": "Rotate all service account passwords, enable AES encryption for SPNs"
+    },
+    {
+      "type": "Pass-the-Hash Lateral Movement",
+      "severity": "critical",
+      "technique": "T1550.002",
+      "tactic": "Lateral Movement",
+      "user": "jdoe",
+      "source_ip": "192.168.1.100",
+      "detail": "'jdoe' authenticated via NTLM to 3 hosts: DC01, SERVER02, SERVER03",
+      "count": 3,
+      "timestamp": "2024-06-01T17:23:00",
+      "remediation": "Reset user credentials, check all accessed hosts for malware, enforce Kerberos"
+    },
+    {
+      "type": "Windows Security Log Cleared",
+      "severity": "critical",
+      "technique": "T1070.001",
+      "tactic": "Defense Evasion",
+      "host": "SERVER01",
+      "user": "jdoe",
+      "source_ip": "",
+      "detail": "Security Log was cleared by 'jdoe'",
+      "timestamp": "2024-06-01T16:45:00",
+      "remediation": "Investigate what activity was being hidden; check backup logs / SIEM for gaps"
+    },
+    {
+      "type": "Suspicious PowerShell Execution",
+      "severity": "critical",
+      "technique": "T1059.001",
+      "tactic": "Execution / Defense Evasion",
+      "host": "WORKSTATION01",
+      "user": "jdoe",
+      "source_ip": "",
+      "detail": "Indicators found: -enc , -nop , -bypass, -windowstyle hidden | Snippet: powershell -enc sqbfafgaiaaoae4azqb3ac0atwbiagoazqbjahqaiaboaguadaauafcazqbiaemababpaguabgb0ackalgbe...",
+      "timestamp": "2024-06-01T11:30:00",
+      "remediation": "Review full script block, check parent process, check for downloads"
+    },
+    {
+      "type": "Registry Run Key Persistence",
+      "severity": "high",
+      "technique": "T1547.001",
+      "tactic": "Persistence",
+      "host": "WORKSTATION01",
+      "user": "",
+      "detail": "Key modified: 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsHelper' by process 'C:\\Users\\jdoe\\AppData\\Local\\Temp\\dropper.exe'",
+      "process": "C:\\Users\\jdoe\\AppData\\Local\\Temp\\dropper.exe",
+      "timestamp": "2024-06-01T11:05:00",
+      "remediation": "Delete suspicious run key, investigate creating process"
+    }
+  ],
+  "summary": {
+    "total_events": 23,
+    "total_findings": 9,
+    "critical": 7,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+  }
+}

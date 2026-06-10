@@ -1,0 +1,20 @@
+Jun  1 09:01:01 webserver01 sshd[1234]: Failed password for invalid user root from 203.0.113.42 port 52341 ssh2
+Jun  1 09:01:03 webserver01 sshd[1235]: Failed password for invalid user root from 203.0.113.42 port 52342 ssh2
+Jun  1 09:01:05 webserver01 sshd[1236]: Failed password for invalid user admin from 203.0.113.42 port 52343 ssh2
+Jun  1 09:01:07 webserver01 sshd[1237]: Failed password for invalid user ubuntu from 203.0.113.42 port 52344 ssh2
+Jun  1 09:01:09 webserver01 sshd[1238]: Failed password for invalid user oracle from 203.0.113.42 port 52345 ssh2
+Jun  1 09:01:11 webserver01 sshd[1239]: Failed password for invalid user test from 203.0.113.42 port 52346 ssh2
+Jun  1 09:01:13 webserver01 sshd[1240]: Failed password for invalid user git from 203.0.113.42 port 52347 ssh2
+Jun  1 09:01:15 webserver01 sshd[1241]: Failed password for invalid user deploy from 203.0.113.42 port 52348 ssh2
+Jun  1 09:01:17 webserver01 sshd[1242]: Failed password for invalid user jenkins from 203.0.113.42 port 52349 ssh2
+Jun  1 09:01:19 webserver01 sshd[1243]: Failed password for invalid user postgres from 203.0.113.42 port 52350 ssh2
+Jun  1 09:01:21 webserver01 sshd[1244]: Failed password for invalid user mysql from 203.0.113.42 port 52351 ssh2
+Jun  1 09:05:00 webserver01 sshd[1250]: Accepted password for jdoe from 192.168.1.50 port 44321 ssh2
+Jun  1 10:15:30 webserver01 sudo: jdoe : TTY=pts/0 ; PWD=/home/jdoe ; USER=root ; COMMAND=/bin/bash
+Jun  1 10:16:00 webserver01 useradd[2345]: new user: name=backdoor, UID=0, GID=0, home=/root, shell=/bin/bash
+Jun  1 11:00:00 webserver01 sshd[1300]: Failed password for root from 203.0.113.100 port 12345 ssh2
+Jun  1 11:00:02 webserver01 sshd[1301]: Failed password for root from 203.0.113.100 port 12346 ssh2
+Jun  1 11:00:04 webserver01 sshd[1302]: Failed password for admin from 203.0.113.100 port 12347 ssh2
+Jun  1 11:00:06 webserver01 sshd[1303]: Failed password for support from 203.0.113.100 port 12348 ssh2
+Jun  1 11:00:08 webserver01 sshd[1304]: Failed password for pi from 203.0.113.100 port 12349 ssh2
+Jun  1 11:00:10 webserver01 sshd[1305]: Failed password for ftpuser from 203.0.113.100 port 12350 ssh2
